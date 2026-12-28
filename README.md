@@ -39,11 +39,12 @@ HALLAZGOS CLAVE:
 
 ESTRUCTURA DEL REPOSITORIO:
 
-- 'dashboard/Proyecto_Coffee_Shop.pbix' — Informe interactivo.
-- 'sql/Poryecto Coffee_Shop.sql' — Script completo en MySQL ('coffee_dw') que incluye las siguientes vistas: 
+- Proyecto_Coffee_Shop.pbix — Informe interactivo.
+- Poryecto Coffee_Shop.sql — Script completo en MySQL ('coffee_dw') que incluye las siguientes vistas: 
 'ventas_compacto': limpieza, conversión de fecha/hora y cálculo de 'gross_revenue'. 
 'ventas_diarias_kpis': agregación diaria por tienda y categoría para el modelo en Power BI.
-- 'assets/dashboard_preview.png' — Captura principal del reporte.
+- Captura_Dashboard.png — Captura principal del reporte.
+- Captura_Modelo_ConTablaCalendario.png — Captura del Modelo.
 
 
 ![Dashboard](Captura_Dashboard.png)
