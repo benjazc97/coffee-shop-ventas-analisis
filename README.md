@@ -45,3 +45,6 @@ ESTRUCTURA DEL REPOSITORIO:
 'ventas_diarias_kpis': agregación diaria por tienda y categoría para el modelo en Power BI.
 - 'assets/dashboard_preview.png' — Captura principal del reporte.
 
+
+![Dashboard](Captura_Dashboard.png)
+![Modelo Estrella](Captura_Modelo_Estrella.png)
