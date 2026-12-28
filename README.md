@@ -1,4 +1,4 @@
-Coffee Shop Sales Análisis (Enero – Junio 2023)
+# Coffee Shop Sales Análisis (Enero – Junio 2023)
 
 Análisis de ventas diarias, rendimiento por tienda y evolución mensual construido con MySQL, Power BI Desktop y DAX.
 
