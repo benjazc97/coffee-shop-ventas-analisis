@@ -34,7 +34,7 @@ MEDIDAS DAX:
 HALLAZGOS CLAVE:
 
 - Caída puntual en febrero (-6,77%): baja respecto a enero antes de iniciar la recuperación sostenida.
-- Aceleración en mayo (+31,77%): mayor salto mensual del semestre, empujado por bebidas calientes y panadería.
+- Aceleración en mayo (+31,77%).
 - Concentración por categoría: 'Coffee' lidera el ingreso acumulado, seguida por 'Tea' y 'Bakery'.
 
 ESTRUCTURA DEL REPOSITORIO:
