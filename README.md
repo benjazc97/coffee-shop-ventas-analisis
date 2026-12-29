@@ -48,4 +48,4 @@ ESTRUCTURA DEL REPOSITORIO:
 
 
 ![Dashboard](Captura_Dashboard.png)
-![Modelo Estrella](Captura_Modelo_Estrella.png)
+![Modelo Estrella](Captura_Modelo.png)
