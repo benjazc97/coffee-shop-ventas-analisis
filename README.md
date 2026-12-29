@@ -4,9 +4,9 @@ Análisis de ventas diarias, rendimiento por tienda y evolución mensual constru
 
 RESUMEN EJECUTIVO:
 
-- Ventas totales: $698.812,33
-- Órdenes totales: 149.116
-- Ticket promedio: $4,69
+- Ventas totales: $698.812
+- Órdenes totales: 116.790
+- Ticket promedio: $5,98
 - Tiendas analizadas: Hell's Kitchen, Astoria y Lower Manhattan
 
 ARQUITECTURA Y FLUJO DE DATOS:
@@ -14,7 +14,7 @@ ARQUITECTURA Y FLUJO DE DATOS:
 1. Base de datos : 'coffee_dw'
 2. Vistas: 'ventas_compacto' (control y conciliación) y 'ventas_diarias_kpis' (agregación diaria por tienda y categoría).
 3. Conexión: carga directa a Power BI Desktop mediante 'MySQL Connector/NET'.
-4. Modelo en estrella: 'DimDate' relacionada a 'Ventas_diarias[tx_date]'
+4. Modelo: 'DimDate' relacionada a 'Ventas_compacto[tx_date]'
 
 MEDIDAS DAX:
 
@@ -23,11 +23,11 @@ MEDIDAS DAX:
     			IF( HASONEVALUE(DimDate[MesNum]),
         		DIVIDE([Ventas] - MesAnterior, MesAnterior))
 
-2. Ventas = SUM(Ventas_diarias[total_revenue])
+2. Ventas = SUM(ventas_compacto[gross_revenue])
 
-3. Orders = SUM(Ventas_diarias[total_orders])
+3. Orders = DISTINCTCOUNT(ventas_compacto[order_id])
 
-4. Ticket Promedio = DIVIDE(SUM('Ventas_diarias'[total_revenue]), SUM('Ventas_diarias'[total_orders]))
+4. Ticket Promedio = DIVIDE([Ventas], [Orders])
 
 
 
@@ -44,7 +44,7 @@ ESTRUCTURA DEL REPOSITORIO:
 'ventas_compacto': limpieza, conversión de fecha/hora y cálculo de 'gross_revenue'. 
 'ventas_diarias_kpis': agregación diaria por tienda y categoría para el modelo en Power BI.
 - Captura_Dashboard.png — Captura principal del reporte.
-- Captura_Modelo_ConTablaCalendario.png — Captura del Modelo.
+- Captura_Modelo.png — Captura del Modelo con tabla calendario.
 
 
 ![Dashboard](Captura_Dashboard.png)
