@@ -43,7 +43,7 @@ SELECT COUNT(*) FROM coffee_shop_sales;
 
 -- SOLO PARA VER LA TABLA
 
-SELECT * FROM coffee_shop_sales LIMIT 10; 
+SELECT * FROM coffee_shop_sales; 
 
 -- --------------------------------------------------------------------------------------------------------------------------------- --
 -- ---------------------------------------- A TRABAJAR ---------------------------------------- --
@@ -55,8 +55,8 @@ SELECT
     COUNT(DISTINCT transaction_id) AS ids_unicos,
     SUM(transaction_id IS NULL OR transaction_date IS NULL OR transaction_time IS NULL) AS nulos_clave, 
     SUM(transaction_qty <= 0 OR unit_price <= 0) AS filas_no_positivas,
-    MIN(transaction_date) AS fecha_min_raw,
-    MAX(transaction_date) AS fecha_max_raw
+    MIN(STR_TO_DATE(transaction_date, '%m/%d/%Y')) AS fecha_min_raw,
+    MAX(STR_TO_DATE(transaction_date, '%m/%d/%Y')) AS fecha_max_raw
 FROM coffee_shop_sales;
 
 SELECT * FROM coffee_shop_sales;
@@ -68,6 +68,11 @@ SELECT * FROM coffee_shop_sales;
 CREATE OR REPLACE VIEW ventas_compacto AS
 SELECT
     transaction_id,
+     CONCAT_WS('|',
+        store_id,
+        STR_TO_DATE(transaction_date, '%m/%d/%Y'),
+        CAST(transaction_time AS TIME)
+    ) AS order_id,
     STR_TO_DATE(transaction_date, '%m/%d/%Y') AS tx_date,
     CAST(transaction_time AS TIME) AS tx_time,
     HOUR(CAST(transaction_time AS TIME)) AS tx_hour,
@@ -99,9 +104,22 @@ SELECT
 FROM ventas_compacto
 GROUP BY tx_date, store_location, product_category;
 
+-- VISTA 3: KPIS DE VENTAS POR HORA
+
+CREATE OR REPLACE VIEW ventas_hora AS
+SELECT 
+    tx_hour,
+    SUM(gross_revenue) AS ventas_por_hora
+FROM ventas_compacto
+GROUP BY tx_hour;
+
  -- CARGA DIRECTA DE LAS VISTAS A POWER BI DESKTOP MEDIANTE 'MySQL Connector/NET'
 
+SELECT * FROM ventas_compacto;
+
 SELECT * FROM ventas_diarias_kpis;
+
+SELECT * FROM ventas_hora;
 
 SELECT * FROM coffee_shop_sales;
 
@@ -126,11 +144,21 @@ SELECT
 FROM ventas_diarias_kpis
 GROUP BY DATE_FORMAT(tx_date, '%Y-%m')
 ORDER BY mes;
- 
 
 
+-- PARA VER LOS DATOS DE ABRIL Y MAYO
+
+ SELECT product_category,
+       SUM(IF(MONTH(tx_date)=4, total_revenue, 0)) AS abril,
+       SUM(IF(MONTH(tx_date)=5, total_revenue, 0)) AS mayo
+FROM ventas_diarias_kpis
+GROUP BY product_category;
 
 
+-- PARA VER LAS ORDENES TOTALES
+SELECT COUNT(*) AS filas,
+       COUNT(DISTINCT store_id, tx_date, tx_time) AS ordenes
+FROM ventas_compacto;
 
 
 
